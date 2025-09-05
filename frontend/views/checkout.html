@@ -1,0 +1,177 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Checkout - AathmaKart</title>
+      <link rel="stylesheet" href="./checkout.css">
+      <link rel="icon" href="./home/logo-removed.png" type="image/png">
+      <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  </head>
+  <body>
+      <!--Heading Section-->
+      <div class="head-cont">
+
+        <img src="./home/back.svg" class="back">
+        <img src="./home/logo-removed.png" class="logo-image">
+      </div>
+
+  <!--Checkout Address Information-->
+  <div class="information-container">
+      <div class="information">
+
+          <div class="contact-cont">
+              <div class="contact"><h2>Contact</h2> <a href="/login">Log in</a></div>
+              <div class="input-field"><input type="email" id="email-id" placeholder="Enter your email address"></div>
+              <div class="news-radio">
+                  <label>
+                    <input type="checkbox" id="subscribe">
+                    <span class="custom-checkbox"></span>
+                    <p>Subscribe for news and offers</p>
+                  </label>
+                </div>              
+          </div>
+
+          <div class="delivery-cont">
+              <h2>Delivery Details</h2>
+
+              <div class="dropdown-wrapper">
+                  <label for="country">Country/Region</label>
+                  <select id="country" name="country">
+                    <option value="" disabled selected hidden>Select your country</option>
+                    <option value="India">India</option>
+                  </select>
+                </div>
+
+              <div class="field">
+                  <form>
+    
+                      <!-- First & Last name -->
+                      <div class="form-row">
+                        <div class="form-group floating-label">
+                          <input type="text" id="first-name" placeholder=" " required>
+                          <label for="first-name">First name</label>
+                          <!-- <p class="error">Enter a first name</p> -->
+                        </div>
+                        <div class="form-group floating-label">
+                          <input type="text" id="last-name" placeholder=" " required>
+                          <label for="last-name">Last name</label>
+                        </div>
+                      </div>
+                    
+                      <!-- Company -->
+                      <div class="form-group floating-label">
+                        <input type="text" id="company" placeholder=" ">
+                        <label for="company">Company (optional)</label>
+                      </div>
+                    
+                      <!-- Address -->
+                      <div class="form-group floating-label with-icon">
+                        <input type="text" id="address" placeholder=" " required>
+                        <label for="address">Address</label>
+                        <!-- <p class="error">Enter an address</p> -->
+                      </div>
+                    
+                      <!-- Apartment -->
+                      <div class="form-group floating-label">
+                        <input type="text" id="apartment" placeholder=" ">
+                        <label for="apartment">Apartment, suite, etc. (optional)</label>
+                      </div>
+                    
+                      <!-- City, State, PIN -->
+                      <div class="form-row">
+                        <div class="form-group floating-label">
+                          <input type="text" id="city" placeholder=" " required>
+                          <label for="city">City</label>
+                        </div>
+                        <div class="form-group floating-label">
+                          <select id="state" required>
+                            <option value="" disabled selected hidden></option>
+                            <option>Karnataka</option>
+                          </select>
+                          <label for="state">State</label>
+                        </div>
+                        <div class="form-group floating-label">
+                          <input type="number" id="pincode" placeholder=" " required>
+                          <label for="pincode">PIN code</label>
+                        </div>
+                      </div>
+
+                      <!--Phone Number-->
+                      <div class="form-group floating-label">
+                          <div class="form-group floating-label">
+                              <input
+                                type="tel"
+                                id="phone"
+                                placeholder=" "
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                required
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                              >
+                              <label for="phone">Phone number</label>
+                            </div>
+                      </div>
+                      <!-- <div class="save-info">
+                          <label class="custom-checkbox-wrapper">
+                            <input type="checkbox" id="save-check">
+                            <span class="custom-checkbox"></span>
+                            <p>Save this information for future orders</p>
+                          </label>
+                        </div> -->
+                        
+                      <!--Shipping Details-->
+                          <!-- <div class="shipping">
+                              <h4>Shipping method</h4>
+                              <div class="ship-cont">
+                                  <p>Standard Shipping</p>
+                              </div>
+                          </div> -->
+
+                      <!--Payment-->
+                      <div class="payment-container">
+                          <h2>Payment</h2>
+                          <span><p>All transactions are end-to-end encrypted.</p></span>
+                          <div class="payment-options">
+                              <!--Razor Pay-->
+                              <div class="razorpay-method" for="razorpay">
+                                  <input type="checkbox" id="razorpay"><p>RazorPay (Pay using UPI,Net Banking, Wallets or Cards.)</p>
+                                  <div class="payment-details" style="display: none;">
+                                      <p>After clicking “Pay now”, you will be redirected to Razorpay Secure to complete your purchase securely.</p>
+                                  </div>
+                              </div>
+                              <!--Cash On Delivery-->
+                              <div class="cash-on-delivery" for="cash-on-delivery">
+                                  <input type="checkbox" id="cash-on-delivery"><p>Cash On Delivery</p>
+                              </div>
+                          </div>
+                          <button type="submit" id="pay-btn">Pay Now</button>
+                          <hr>
+                          <div class="policies">
+                            <a href="#">Shipping policies</a>
+                            <a href="#">Refund policies</a>
+                          </div>
+                      </div>
+                    </form>
+              </div>
+          </div>
+        </div>
+          <div class="order-details">
+
+            <div class="checkout-item-container"></div>
+
+            <div class="discount">
+              <input type="text" placeholder="Discount code" id="discount-input">
+              <button id="discount-apply">Apply</button>
+            </div>
+
+            <div class="total-container"></div>
+          </div>
+      </div>
+    </div>
+    <script>document.querySelector('.logo-image').addEventListener("click", ()=>{
+      window.location.href = '/';
+    });</script>
+      <script src="./checkout.js" defer></script>
+  </body>
+  </html>

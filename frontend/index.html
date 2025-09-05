@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AathmaKart</title>
+    <link rel="icon" href="./home/logo-removed.png" type="image/png" style="transform: scale(2);">
+    <link rel="stylesheet" href="./styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <!-- Pincode Popup -->
+<div id="pincode-popup" style="
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+background: rgba(0,0,0,0.6);
+z-index: 10000;
+display: flex;
+align-items: center;
+justify-content: center;
+">
+<div style="
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 90%;
+  width: 350px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  position: relative;
+">
+  <h3>Check Delivery Availability</h3>
+  <p>Enter your pincode to check if we deliver to your area.</p>
+  <input type="text" id="pincode-input" placeholder="Enter pincode" style="padding: 10px; width: 80%; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px;" />
+  <div id="pincode-message" style="color: red; font-size: 14px;"></div>
+  <button id="check-pincode" style="margin-top: 10px; padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Check</button>
+  <br />
+  <button id="close-popup" style="margin-top: 15px; background: none; border: none; color: #666; text-decoration: underline; cursor: pointer;">Explore our products</button>
+</div>
+</div>
+
+    <!-- Navigation -->
+    <div class="head-container">
+
+        <img class="logo" src="./home/logo-removed.png" alt="Logo">
+
+            <form action="/search">
+
+                <div class="search-container">
+                    <input type="text" name="query" placeholder="Search" id="search-bar">
+                    <img src="./home/search.svg" alt="search-icon" id="search-icon">
+                    <button type="submit" id="search-btn"></button>
+                    <ul id="search-results" class="search-results"></ul>
+                </div> 
+            </form>
+        <div class="icon-cont">
+
+            <div class="cart-icon-container">
+
+                <img id="cart" class="icon" src="./home/cart-2.svg" alt="Shopping Cart" title="Cart">
+                <span class="cart-count">0</span>
+            </div>
+
+            <img id="login" class="icon" src="./home/login.svg" alt="Login" title="Login">
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay hidden">
+
+        <div class="cart-panel">
+
+            <div class="cart-header">
+
+                <h2>Your Cart</h2>
+                <button id="closeCart">&times;</button>
+            </div>
+
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+
+                <div id="cartTotal" class="cart-total">Total: ₹0</div>
+                <button id="checkout" >Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!--Categories-->
+    <div class="categories">
+
+        <div id="Organic" class="items">
+            
+            <img src="./home/organic.svg" alt="natural">
+            <p>Organic Products</p>
+        </div>
+
+        <div id="Vegan" class="items">
+            
+            <img src="./home/vegan.svg" alt="Vegan">
+            <p>Vegan Products</p>
+        </div>
+
+
+        <div id="Natural" class="items">
+            
+            <img src="./home/ayurveda.png" alt="oils">
+            <p>Natural Products</p>
+        </div>
+        
+        <div id="Khadi" class="items">
+            
+            <img src="./home/khadi.jpeg" alt="khadi">
+            <p> Khadi Products</p>
+        </div>
+    </div>
+    <div id="productGrid" class="product-grid" hidden></div>
+
+    <!-- Banner Section -->
+    <div class="banner">
+        <div class="banner-slider" id="slider">
+          <img src="./BG-Removed/banner-1.jpg" alt="Banner 1" />
+          <img src="./BG-Removed/banner-2.jpg" alt="Banner 2" />
+          <img src="./BG-Removed/banner-3.jpg" alt="Banner 3" />
+        </div>
+        <div class="shopNow">
+            <button onclick="showProductContainer()" id="shopNow">Shop Now</button>
+        </div>
+        <div class="dots" id="dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+          </div>
+      </div>      
+
+    <!-- Products -->
+    <div class="productContainer">
+
+        <h1>Featured...</h1>
+        <div class="productGrid"></div>
+    </div>
+
+        <!-- Shipping Details -->
+        <div class="shipContainer">
+
+            <img src="./home/backgrnd.png" class="background">
+            <div class="details-cont">
+    
+                <div class="details">
+    
+                    <img src="./home/shipping.svg">
+                    <h2>Free Shipping on MOQ</h2>
+                </div>
+    
+                <div class="details">
+    
+                    <img src="./home/card.svg">
+                    <h2>Hassle Free Secure Payments</h2>
+                </div>
+    
+                <div class="details">
+    
+                    <img src="./home/support.svg">
+                    <h2>Email Support</h2>
+                </div>
+            </div>
+        </div>
+
+    <!-- Partners -->
+    <div class="partnerCont">
+
+        <h2>Our Partners</h2>
+        <div class="partner">
+
+            <img src="./home/partner-1.png">
+            <img src="./home/partner-2.png">
+            <img src="./home/partner-3.png">
+            <img src="./home/partner-4.png">
+            <!-- <img src="./home/partner-5.png"> -->
+        </div>
+    </div>
+
+    <!-- Feedback
+    <div class="feedForm">
+        <h1>Review</h1>
+    </div> -->
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-cont">
+            <div class="about">
+                <h2>AathmaKart</h2>
+                <p>We at AathmaKart provide organic products like Pulses, Spices, Herbs, Sugar, Edible Oils, Tea & Coffee, Superfoods and other range of organic food products.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/people/AathmaKart/61571053747448/?_rdr" target="_blank"><img src="./home/facebook.svg" alt="Facebook"></a>
+                    <a href="https://www.instagram.com/aathmakart/" target="_blank"><img src="./home/instagram.svg" alt="Instagram"></a>
+                    <a href="https://www.linkedin.com/showcase/aathmakart/" target="_blank"><img src="./home/linkedin.svg" alt="Linked In"></a>
+                </div>
+            </div>
+            <div class="contact">
+                <h2>Contact</h2>
+
+                    <div class="address">
+
+                        <img src="./home/location.svg" alt="">
+                        <p>Shop#1, Akshara Nilaya, 113/1B, Bileshivale Main Rd, opp. Ferns Meadows, Essel gardens, Bileshivale, Bengaluru, Karnataka 560077</p>
+                    </div>
+                    <div class="phone-no">
+
+                        <img src="./home/phone.svg" alt="">
+                        <p>+91 8431286847</p>
+                    </div>
+                    <div class="email">
+
+                        <img src="./home/email.svg" alt="">
+                        <p>aathmakart.online@gmail.com</p>
+                    </div>
+                </div>
+                <div class="holder">
+
+                    <h2>Policies</h2>                    
+                    <div class="about-us"><a href="/about">About</a></div>
+                    <div class="T&C"><a href="/terms" target="_blank">Term's & Condition's</a></div>
+                    <div class="shippingPolicies"><a href="/shipping" target="_blank">Shipping Policies</a></div>
+                    <div class="refundPolicies"><a href="/refund" target="_blank">Refund & Cancellation</a></div>
+                </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 <span>AathmaKart.</span> All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+</html>

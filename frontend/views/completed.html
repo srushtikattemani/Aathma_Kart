@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - AathmaKart</title>
+    <link rel="stylesheet" href="./completed.css">
+    <link rel="icon" href="./home/logo-removed.png">
+</head>
+<body>
+    <div class="head-cont">
+        <img src="./home/logo-removed.png" alt="Logo" class="logo">
+    </div>
+
+    <div class="order-confirmation">
+        <h1>Thank you for placing your order <span id="order-id"></span></h1>
+        <button onclick="window.location.href='/'">Continue Shopping</button>
+    </div>
+
+    <div class="order-details">
+
+            <div class="order-ship-info"><img src="./home/shipping-black.svg"><h2>We will send you an email with the tracking information once your item ships.</h2></div>
+
+            <div class="customer-container">
+                <div class="order-info"></div>
+                <div class="shipping-address"></div>
+                <div class="product-info"></div> 
+            </div><hr class="horizontal-rule">
+
+            <div class="order-summary-cont">
+                <h2>Order Summary</h2>
+                    <div class="order-summary"></div>
+            </div>
+            <div class="order-tracker">
+                <div class="step" id="step-placed"><p>Order Placed</p></div>
+                <div class="line"></div>
+                <div class="step" id="step-processing"><p>Processing</p></div>
+                <div class="line"></div>
+                <div class="step" id="step-shipped"><p>Shipped</p></div>
+                <div class="line"></div>
+                <div class="step" id="step-delivered"><p>Delivered</p></div>
+            </div>
+    </div>
+    <script>document.querySelector('.logo').addEventListener("click", ()=>{
+        window.location.href = '/';
+      });</script>
+<script src="./completed.js"></script>
+</body>
+</html>

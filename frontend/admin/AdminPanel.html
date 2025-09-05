@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin - AathmaKart</title>
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="icon" href="/home/logo-removed.png">
+</head>
+<body>
+  <!--Header Section-->
+  <div class="head-cont">
+    <h1>Admin Panel</h1>
+    <img src="/home/logo-removed.png" alt="Logo">
+  </div>
+  <div class="hr-cont"><hr></div>
+  
+  <!--Control Section-->
+    <div class="control-cont">
+
+        <!--Side-bar-->
+          <div class="sideBar-cont">
+            <!--Add Products-->
+            <div class="addProducts">
+              <img src="/home/addProduct.svg" onclick="showSection('add')">
+              <p>Add</p>
+            </div>
+            <!--Manage Products-->
+            <div class="manageProducts">
+              <img src="/home/manage.svg" onclick="showSection('manage')">
+              <p>Manage</p>
+            </div>
+            <!--Orders-->
+            <div class="orders">
+              <img src="/home/orders.svg" onclick="showSection('orders')">
+              <p>Orders</p>
+            </div>
+          </div>
+
+          <!--Content Section-->
+            <div class="main-container">
+                <div class="section" id="addSection">
+                  <h2>Add Products</h2>
+                  <!--Dynamic Content goes here-->
+                </div>
+
+                <div class="section" id="manageSection">
+                  <!--Dynamic Content goes here-->
+                </div>
+
+                <div class="section" id="ordersSection">
+                  <h2>Orders</h2>
+                  <!--Dynamic Content goes here-->
+                </div>
+
+                <div id="editSection" class="section">
+                  <!--Edit content goes here dynamically-->
+                </div>
+                
+            </div>
+    </div>
+  <script src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Orders - AathmaKart</title>
+  <link rel="icon" href="/home/logo-removed.png">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #14213d;
+    }
+    .orders-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      padding: 20px;
+    }
+    .order-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .order-card:hover {
+      transform: scale(1.02);
+    }
+    .order-card h3 {
+      margin: 0 0 8px;
+      color: #fca311;
+    }
+    .order-details {
+      font-size: 14px;
+      color: #333;
+    }
+    .order-items {
+      margin-top: 10px;
+      padding-left: 15px;
+    }
+    .order-items li {
+      margin-bottom: 5px;
+    }
+    .head-container{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    height: 120px;
+    /* background-color: #e1e0e0dc; */
+}
+
+.search-container {
+    position: relative;
+    width: 400px;
+  }
+  
+  #search-bar {
+    width: 100%;
+    padding: 10px 40px 10px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    box-sizing: border-box;
+  }
+  
+  #search-bar:focus {
+    outline: none;
+    border-color: #999;
+  }
+  
+  #search-icon {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+  }
+  
+  #search-btn {
+    display: none;
+  }
+  
+  /* Dropdown search results */
+  .search-results {
+    list-style: none;
+    margin-top: 10px; /* overlaps bottom border of input */
+    background: white;
+    border: 1px solid #ddd;
+    /* border-top: none; */
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 0;
+    position: absolute;
+    z-index: 2000;
+    width: 100%;
+    display: none;
+    border-radius: 8px;
+  }
+  
+  .search-result {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .search-result a {
+    text-decoration: none;
+    color: black;
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-result:hover {
+    background-color: #f0f0f0;
+  }
+  
+  .search-result.no-result {
+    color: #888;
+    text-align: center;
+    font-style: italic;
+    pointer-events: none;
+  }
+  
+  
+.logo{
+    width: 150px;
+    height: 150px;
+}
+
+.icon-cont {
+    position: relative;
+    display: flex;
+    gap: 10px; 
+    padding: 10px;
+}
+
+.cart-icon-container {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.icon{
+    width: 50px;
+    height: auto;
+    /* background-color: #F5F0CD; */
+    padding: 8px;
+    border-radius: 50%;
+    color: #F5F0CD;
+    cursor: pointer;
+}
+
+.icon:hover{
+    opacity: 0.8;
+    transform: scale(1.2);
+}
+
+#login{
+    height: 50px;
+    width: 50px;
+}
+/* Overlay styles */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: flex-end;
+    z-index: 2000;
+    transition: opacity 0.3s ease;
+  }
+  
+  .cart-overlay.hidden {
+    display: none;
+  }
+  
+  .cart-panel {
+    width: 20%;
+    background: #fff;
+    height: 100%;
+    padding: 1rem;
+    overflow-y: auto;
+    position: relative;
+  }
+  
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .cart-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    border-top: 1px solid #ccc;
+    padding-top: 1rem;
+  }
+  
+  .cart-panel .cart-item {
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+  }
+  
+  .cart-panel .cart-item img {
+    width: 50px;
+    height: auto;
+    margin-right: 10px;
+  }
+  
+  .cart-panel .cart-item span {
+    margin-left: 5px;
+  }
+  
+  /* Notification banner*/
+  #cartNotification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 12px 24px;
+    z-index: 1001;
+    font-weight: bold;
+    border-radius: 10px;
+    animation: fadeOut 3s forwards;
+    overflow: hidden;
+  }
+  
+  /* Progress Bar Shrink Effect */
+  #cartNotification::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 10px;
+    height: 4px;
+    border: 1p solid white;
+    border-radius: 10px;
+    background: white;
+    width: 100%;
+    animation: progressShrink 3s linear forwards;
+  }
+  
+  /* Animations */
+  @keyframes fadeOut {
+    0% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+  
+  @keyframes progressShrink {
+    0% { width: 80%; }
+    100% { width: 0%; }
+  }
+
+#closeCart{
+    height: 30px;
+    width: 30px;
+    font-size: 2em;
+    text-align: center;
+    background-color: white;
+    border: 1px solid white;
+    cursor: pointer;
+}
+
+.qty-btn{
+    font-size: 1.5em;
+    margin: 10px;
+    padding: 0 10px;
+    background-color: white;
+    border: 1px solid white;
+    cursor: pointer;
+}
+
+#increase{
+    color: #28a745;
+}
+
+#decrease{
+    color: red;
+}
+
+.add-to-cart{
+    padding: 10px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: .2px solid white;
+    background-color: #432818;
+    color: white;
+    cursor: pointer;
+}
+
+.add-to-cart:hover{
+    opacity: .8;
+    transform: scale(1.02);
+    transform: translateZ(-5px);
+}
+
+#checkout{
+    padding: 10px 20px;
+    font-size: larger;
+    border: 1px solid gray;
+    border-radius: 5px;
+    color: white;
+    background-color: #432818;
+    cursor: pointer;
+}
+
+#checkout:hover{
+    transform: scale(1.03);
+    opacity: .85;
+}
+
+  </style>
+</head>
+<body>
+    <div class="head-container">
+
+        <img class="logo" src="./home/logo-removed.png" alt="Logo">
+
+            <form action="/search">
+
+                <div class="search-container">
+                    <input type="text" name="query" placeholder="Search" id="search-bar">
+                    <img src="./home/search.svg" alt="search-icon" id="search-icon">
+                    <button type="submit" id="search-btn"></button>
+                    <ul id="search-results" class="search-results"></ul>
+                </div> 
+            </form>
+        <div class="icon-cont">
+
+            <div class="cart-icon-container">
+
+                <img id="cart" class="icon" src="./home/cart-2.svg" alt="Shopping Cart" title="Cart">
+                <span class="cart-count">0</span>
+            </div>
+
+            <img id="login" class="icon" src="./home/login.svg" alt="Login" title="Login">
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay hidden">
+
+        <div class="cart-panel">
+
+            <div class="cart-header">
+
+                <h2>Your Cart</h2>
+                <button id="closeCart">&times;</button>
+            </div>
+
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+
+                <div id="cartTotal" class="cart-total">Total: ₹0</div>
+                <button id="checkout" >Checkout</button>
+            </div>
+        </div>
+    </div>
+
+  <h1>Your Orders</h1>
+  <div class="orders-container" id="orders"></div>
+
+  <script>
+    document.querySelector('.logo').addEventListener("click", ()=>{
+  window.location.href = '/';
+});
+    document.addEventListener('DOMContentLoaded', async () => {
+      const container = document.getElementById('orders');
+
+      try {
+        const res = await fetch('https://aathmakart.onrender.com/auth/my-orders', {credentials: 'include'});
+        if (!res.ok) {
+          container.innerHTML = '<p style="text-align:center;">You must be logged in to view your orders.</p>';
+          return;
+        }
+
+        const orders = await res.json();
+        if (orders.length === 0) {
+          container.innerHTML = '<p style="text-align:center;">No orders found yet.</p>';
+          return;
+        }
+
+        container.innerHTML = orders.map(order => `
+          <div class="order-card" onclick="window.location.href='/completed?orderId=${order.orderId}'">
+            <h3>Order #${order.orderId}</h3>
+            <div class="order-details">
+              <p><strong>Status:</strong> ${order.status}</p>
+              <p><strong>Payment:</strong> ${order.paymentMethod} - ${order.paymentStatus}</p>
+              <p><strong>Total:</strong> ₹${order.totalAmount}</p>
+              <p><strong>Placed on:</strong> ${new Date(order.createdAt).toLocaleString()}</p>
+              <ul class="order-items">
+                ${order.orderItems.map(item => `<li>${item.name} x${item.quantity}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+        container.innerHTML = '<p style="text-align:center;">Something went wrong while fetching orders.</p>';
+      }
+    });
+
+    //search and login logic
+    const searchInput = document.getElementById("search-bar");
+const resultsContainer = document.getElementById("search-results");
+
+searchInput.addEventListener("input", async (e) => {
+  const query = e.target.value.trim();
+
+  if (query.length < 2) {
+    resultsContainer.innerHTML = "";
+    resultsContainer.style.display = "none";
+    return;
+  }
+
+  try {
+    const res = await fetch(`/search?q=${encodeURIComponent(query)}`);
+    const data = await res.json();
+
+    if (Array.isArray(data) && data.length > 0) {
+      resultsContainer.innerHTML = data
+        .map(
+          (product) => `
+        <li class="search-result">
+          <a href="/product/${product.slug}">
+            <img src="${product.images[0]}" style="width: 60px; vertical-align: middle; margin-right: 10px;">
+            ${product.name}
+          </a>
+        </li>
+      `
+        )
+        .join("");
+      resultsContainer.style.display = "block";
+    } else {
+      resultsContainer.innerHTML =
+        '<li class="search-result no-result">No results found</li>';
+      resultsContainer.style.display = "block";
+    }
+  } catch (err) {
+    console.error("Search error:", err);
+    resultsContainer.innerHTML =
+      '<li class="search-result no-result">Error loading results</li>';
+    resultsContainer.style.display = "block";
+  }
+});
+
+// Dismiss search results on outside click
+document.addEventListener("click", (e) => {
+  const searchContainer = document.querySelector(".search-container");
+  const isClickInside = searchContainer.contains(e.target);
+
+  if (!isClickInside) {
+    // Clear the input
+    searchInput.value = "";
+    // Hide the results
+    resultsContainer.innerHTML = "";
+    resultsContainer.style.display = "none";
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    searchInput.value = "";
+    resultsContainer.innerHTML = "";
+    resultsContainer.style.display = "none";
+  }
+});
+document.addEventListener("DOMContentLoaded", () => {
+  const loginIcon = document.getElementById('login');
+
+  fetch('https://aathmakart.onrender.com/auth/me', {
+    credentials: 'include' // 🔑 Send session cookie
+  })
+    .then(res => res.ok ? res.json() : null)
+    .then(user => {
+      if (user && user.name) {
+        // Show profile dropdown
+        loginIcon.src = user.image;
+        loginIcon.title = "Profile";
+
+        const dropdown = document.createElement('div');
+        dropdown.className = 'profile-dropdown';
+        dropdown.innerHTML = `
+          <p>${user.name}</p>
+          <a href="/orders.html" class="links">My Orders</a>
+          <a href="#" id="logoutBtn" class="links">Logout</a>
+        `;
+        loginIcon.parentElement.appendChild(dropdown);
+
+        loginIcon.addEventListener('click', () => {
+          dropdown.classList.toggle('show');
+        });
+
+        // Proper logout logic
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          fetch('https://aathmakart.onrender.com/auth/logout', {
+            credentials: 'include'
+          }).then(() => {
+            window.location.href = '/'; // Redirect after logout
+          });
+        });
+
+      } else {
+        // Redirect to login page
+        loginIcon.addEventListener('click', () => {
+          window.location.href = '/login.html';
+        });
+      }
+    })
+    .catch(err => {
+      console.error("Error checking login:", err);
+    });
+});
+
+function displayProducts(products) {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = ""; // Clear existing
+  grid.classList.add('active')
+
+  if (!products.length) {
+    grid.innerHTML = "<p>No products found.</p>";
+    return;
+  }
+
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <img src="${product.images[0]}" alt="${product.name}">
+      <h3>${product.name}</h3>
+      <p>₹${product.price}</p>
+      <button class="add-to-cart">Add to Cart</button>
+    `;
+    const button = card.querySelector("button");
+    button.addEventListener("click", () => {
+      addToCart(product); // Define this function in your code
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+const cart = document.querySelector("#cart");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeCart = document.getElementById("closeCart");
+const cartItemsContainer = document.getElementById("cartItems");
+const checkoutBtn = document.getElementById("checkout");
+let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Update cart icon count
+function updateCartIcon() {
+  const total = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+  document.querySelector(".cart-count").textContent = total || "0";
+}
+
+// Show animated notification
+function showNotification(message) {
+  const banner = document.createElement("div");
+  banner.id = "cartNotification";
+  banner.innerHTML = `
+    ${message}
+    <div style="background: white; margin-top: 4px; animation: progress 3s linear;"></div>
+  `;
+  banner.style.position = "fixed";
+  banner.style.top = "10px";
+  banner.style.right = "0";
+  banner.style.transform = "translateX(-50%)";
+  banner.style.background = "#28a745";
+  banner.style.color = "white";
+  banner.style.padding = "12px 24px";
+  banner.style.zIndex = "1001";
+  banner.style.fontWeight = "bold";
+  banner.style.borderRadius = "10px";
+  banner.style.animation = "slideOut 3s forwards";
+
+  document.body.appendChild(banner);
+  setTimeout(() => banner.remove(), 3000);
+}
+
+// Show cart overlay
+cart.addEventListener("click", () => {
+  renderCart();
+  cartOverlay.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  history.pushState(null, "", window.location.href);
+});
+
+// Close cart overlay
+closeCart.addEventListener("click", () => {
+  cartOverlay.classList.add("hidden");
+  document.body.style.overflow = "";
+});
+
+// Back button closes cart
+window.addEventListener("popstate", () => {
+  if (!cartOverlay.classList.contains("hidden")) {
+    cartOverlay.classList.add("hidden");
+    document.body.style.overflow = "";
+    history.pushState(null, "", window.location.href);
+  }
+});
+
+let total = 0;
+// Render cart contents
+function renderCart() {
+  cartItemsContainer.innerHTML = "";
+  if (cartItems.length === 0) {
+    cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+    document.querySelector(".cart-footer").innerHTML = ""; // clear footer if cart is empty
+    updateCartIcon();
+    return;
+  }
+
+  total = 0;
+
+  cartItems.forEach((item) => {
+    const el = document.createElement("div");
+    el.className = "cart-item";
+    el.innerHTML = `
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+        <img src="${item.image}" alt="${item.name}" width="50" />
+        <div style="flex: 1; margin-left: 10px;">
+          <strong>${item.name}</strong><br>
+          <span>₹${item.price}</span><br>
+          <span>Qty: ${item.quantity}</span>
+        </div>
+        <div>
+          <button class='qty-btn' onclick="increaseQty('${item.name}')">+</button>
+          <button class='qty-btn' onclick="decreaseQty('${item.name}')">-</button>
+        </div>
+      </div>
+    `;
+    cartItemsContainer.appendChild(el);
+    total += item.price * item.quantity;
+  });
+
+  // 🆕 Update cart-footer with total and checkout button
+  document.querySelector(".cart-footer").innerHTML = `
+    <div style="text-align: right; font-weight: bold; margin-bottom: 10px;">
+      Total: ₹${total}
+    </div>
+    <button id="checkout">Checkout</button>
+  `;
+
+  document.getElementById("checkout").addEventListener("click", () => {
+    window.location.href = "/checkout";
+  });
+
+  localStorage.setItem("cart", JSON.stringify(cartItems));
+  updateCartIcon();
+}
+
+// Add or update item in cart
+function addToCart(product) {
+  const exists = cartItems.find((item) => item.name === product.name);
+  if (exists) {
+    exists.quantity++;
+    showNotification("Quantity updated in cart!");
+  } else {
+    cartItems.push({ ...product, quantity: 1 });
+    showNotification("Product added to cart!");
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cartItems));
+  updateCartIcon();
+}
+
+// Quantity controls
+function increaseQty(name) {
+  const item = cartItems.find((p) => p.name === name);
+  if (item) item.quantity++;
+  renderCart();
+}
+
+function decreaseQty(name) {
+  const item = cartItems.find((p) => p.name === name);
+  if (item && item.quantity > 1) {
+    item.quantity--;
+  } else {
+    cartItems = cartItems.filter((p) => p.name !== name);
+  }
+  renderCart();
+}
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="dynamic-title">Product Details</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/product.css" />
+  <link rel="icon" href="/home/logo-removed.png">
+</head>
+<body>
+
+  <!-- 🔁 Reused Header Block -->
+  <div class="head-container">
+    <img class="logo" src="/home/logo-removed.png" alt="Logo" />
+    <form action="/search-results" method="GET">
+      <div class="search-container">
+        <input type="text" name="query" placeholder="Search" id="search-bar" />
+        <img src="/home/search.svg" alt="search-icon" id="search-icon" />
+        <button type="submit" id="search-btn"></button>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+    </form>
+    <div class="icon-cont">
+      <div class="cart-icon-container">
+        <img id="cart" class="icon" src="/home/cart-2.svg" alt="Cart" title="Cart" />
+        <span class="cart-count">0</span>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Cart overlay -->
+  <div id="cartOverlay" class="cart-overlay hidden">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="closeCart">&times;</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-footer">
+        <div id="cartTotal" class="cart-total">Total: ₹0</div>
+        <button id="checkout">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔽 Product Content -->
+  <div class="product-detail-container">
+    <div class="image-gallery">
+      <div class="main-image">
+        <img id="product-image" src="" alt="Product Image">
+      </div>
+      <div class="thumbnails" id="thumbnails"></div>
+    </div>
+
+    <div class="product-info">
+      <h1 id="product-name"></h1>
+      <p id="product-price"></p>
+      <p id="product-description"></p>
+
+      <div class="quantity-control">
+        <button onclick="updateQuantity(-1)" class="qtyDec">-</button>
+        <span id="quantity">1</span>
+        <button onclick="updateQuantity(1)" class="qtyInc">+</button>
+      </div>
+
+      <button id="add-to-cart">Add to Cart</button>
+      <button id="buy-now">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Marketing & Information -->
+  <div class="product-extra">
+    <h2>Marketing and Information</h2>
+    <p id="product-information"></p>
+  </div>
+  <div id="additional-media" class="additional-media">
+    <h1>Certification & Recognitions</h1>
+      <div class="cert-cont">
+          <img src="/home/certifcation-1.png">
+          <img src="/home/certifcation-2.png">
+          <img src="/home/certifcation-3.png">
+      </div>
+</div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-cont">
+        <div class="about">
+            <h2>AathmaKart</h2>
+            <p>We at AathmaKart provide organic products like Pulses, Spices, Herbs, Sugar, Edible Oils, Tea & Coffee, Superfoods and other range of organic food products.</p>
+            <div class="social-links">
+              <a href="https://www.facebook.com/people/AathmaKart/61571053747448/?_rdr"><img src="/home/facebook.svg" alt="Facebook"></a>
+              <a href="https://www.instagram.com/aathmakart/"><img src="/home/instagram.svg" alt="Instagram"></a>
+              <a href="https://www.linkedin.com/showcase/aathmakart/"><img src="/home/linkedin.svg" alt="Linked In"></a>
+          </div>
+        </div>
+        <div class="contact">
+            <h2>Contact</h2>
+
+                <div class="address">
+
+                    <img src="/home/location.svg" alt="">
+                    <p>Shop#1, Akshara Nilaya, 113/1B, Bileshivale Main Rd, opp. Ferns Meadows, Essel gardens, Bileshivale, Bengaluru, Karnataka 560077</p>
+                </div>
+                <div class="phone-no">
+
+                    <img src="/home/phone.svg" alt="">
+                    <p>+91 8431286847</p>
+                </div>
+                <div class="email">
+
+                    <img src="/home/email.svg" alt="">
+                    <p>aathmakart.online@gmail.com</p>
+                </div>
+            </div>
+            <div class="holder">
+
+                <h2>Policies</h2>                    
+                <div class="about-us"><a href="/about">About</a></div>
+                <div class="T&C"><a href="/terms">Term's & Condition's</a></div>
+                <div class="shippingPolicies"><a href="/shipping">Shipping Policies</a></div>
+                <div class="refundPolicies"><a href="/refund">Refund Policies</a></div>
+            </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2025 <span>AathmaKart.</span> All rights reserved.</p>
+    </div>
+</footer>
+<script>document.querySelector('.logo').addEventListener("click", ()=>{
+  window.location.href = '/';
+});</script>
+  <script src="/product.js"></script> <!-- Your reusable cart logic -->
+</body>
+</html>
